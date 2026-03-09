@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ascenza | Método VGL</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --bg: #050507;
+            --bg-soft: #090910;
+            --accent: #35e0ff;
+            --accent-soft: rgba(53, 224, 255, 0.12);
+            --text: #e5e7eb;
+            --muted: #9ca3af;
+            --border: #171821;
+            --white: #ffffff;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+            background: radial-gradient(circle at top, #181827 0, #050507 45%);
+            color: var(--text);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Animações base */
+        @keyframes brandPulse {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 0 12px rgba(53, 224, 255, 0.4);
+            }
+            50% {
+                transform: scale(1.05);
+                box-shadow: 0 0 26px rgba(53, 224, 255, 0.9);
+            }
+            100% {
+                transform: scale(1);
+                box-shadow: 0 0 12px rgba(53, 224, 255, 0.4);
+            }
+        }
+
+        @keyframes pulseDot {
+            0% {
+                transform: scale(1);
+                opacity: 0.9;
+            }
+            50% {
+                transform: scale(1.3);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 0.9;
+            }
+        }
+
+        @keyframes fadeUp {
+            0% {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes floatPanel {
+            0% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-4px);
+            }
+            100% {
+                transform: translateY(0);
+            }
+        }
+
+        .page {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 24px 20px 72px;
+        }
+
+        /* Topbar / Navbar */
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 4px 0 32px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand-mark {
+            width: 28px;
+            height: 28px;
+            border-radius: 999px;
+            border: 1px solid var(--accent);
+            background: radial-gradient(circle at 30% 0, #ffffff 0, #35e0ff 15%, #050507 65%);
+            box-shadow: 0 0 20px rgba(53, 224, 255, 0.65);
+            animation: brandPulse 3.2s ease-in-out infinite;
+        }
+
+        .brand-text {
+            font-size: 0.85rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            font-size: 0.85rem;
+        }
+
+        .nav a {
+            text-decoration: none;
+            color: var(--muted);
+            padding: 6px 10px;
+            border-radius: 999px;
+            border: 1px solid transparent;
+            transition: 0.25s ease;
+        }
+
+        .nav a:hover {
+            color: var(--white);
+            border-color: var(--border);
+            background: rgba(15, 23, 42, 0.6);
+        }
+
+        .nav-cta {
+            border-radius: 999px;
+            padding: 8px 18px;
+            border: 1px solid rgba(53, 224, 255, 0.4);
+            color: var(--white);
+            background: linear-gradient(130deg, rgba(53, 224, 255, 0.12), transparent);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-cta i {
+            font-size: 0.8rem;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 16px 0 72px;
+            display: grid;
+            grid-template-columns: minmax(0, 2.1fr) minmax(0, 1.4fr);
+            gap: 48px;
+            align-items: center;
+        }
+
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            border: 1px solid rgba(148, 163, 184, 0.5);
+            background: rgba(15, 23, 42, 0.6);
+            font-size: 0.75rem;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .hero-tag-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 999px;
+            background: var(--accent);
+            box-shadow: 0 0 14px rgba(53, 224, 255, 0.9);
+            animation: pulseDot 1.6s ease-in-out infinite;
+        }
+
+        .hero-title {
+            margin: 24px 0 12px;
+            font-size: clamp(2.6rem, 5vw, 3.6rem);
+            letter-spacing: -0.06em;
+            font-weight: 700;
+            color: var(--white);
+        }
+
+        .hero-title span {
+            color: var(--accent);
+        }
+
+        .hero-sub {
+            max-width: 28rem;
+            font-size: 0.98rem;
+            color: var(--muted);
+        }
+
+        .hero-sub strong {
+            color: var(--text);
+        }
+
+        .hero-cta {
+            margin-top: 28px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            border-radius: 999px;
+            padding: 12px 22px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1px solid transparent;
+            transition: 0.25s ease;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: linear-gradient(130deg, #35e0ff, #a5f3fc);
+            color: #020617;
+            box-shadow: 0 0 24px rgba(53, 224, 255, 0.5);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 0 30px rgba(53, 224, 255, 0.7);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            border-color: var(--border);
+            color: var(--muted);
+        }
+
+        .btn-ghost:hover {
+            border-color: var(--accent);
+            color: var(--white);
+            background: rgba(12, 17, 32, 0.9);
+        }
+
+        .hero-note {
+            font-size: 0.78rem;
+            color: var(--muted);
+        }
+
+        .hero-note span {
+            color: var(--accent);
+        }
+
+        .hero-right {
+            justify-self: stretch;
+        }
+
+        .hero-panel {
+            border-radius: 28px;
+            padding: 22px 22px 20px;
+            border: 1px solid var(--border);
+            background:
+                radial-gradient(circle at top left, rgba(53, 224, 255, 0.18), transparent 55%),
+                linear-gradient(to bottom right, #050507, #050509, #020203);
+            box-shadow:
+                0 0 60px rgba(15, 23, 42, 0.8),
+                inset 0 0 0 1px rgba(15, 23, 42, 0.8);
+            animation: floatPanel 6s ease-in-out infinite;
+        }
+
+        .hero-panel-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 22px;
+        }
+
+        .hero-panel-title {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            color: var(--muted);
+        }
+
+        .hero-panel-badge {
+            padding: 4px 10px;
+            border-radius: 999px;
+            border: 1px solid rgba(53, 224, 255, 0.45);
+            background: rgba(15, 23, 42, 0.9);
+            font-size: 0.7rem;
+            color: var(--accent);
+        }
+
+        .hero-metric {
+            display: flex;
+            gap: 18px;
+            align-items: baseline;
+            margin-bottom: 22px;
+        }
+
+        .hero-metric-main {
+            font-size: 1.8rem;
+            font-weight: 600;
+            letter-spacing: -0.04em;
+            color: var(--white);
+        }
+
+        .hero-metric-main span {
+            color: var(--accent);
+        }
+
+        .hero-metric-label {
+            font-size: 0.8rem;
+            color: var(--muted);
+        }
+
+        .hero-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+
+        .hero-pill {
+            font-size: 0.7rem;
+            padding: 6px 10px;
+            border-radius: 999px;
+            border: 1px solid rgba(75, 85, 99, 0.7);
+            color: #9ca3af;
+            background: rgba(15, 23, 42, 0.85);
+        }
+
+        .hero-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            border-top: 1px solid var(--border);
+            padding-top: 12px;
+            margin-top: 6px;
+        }
+
+        .hero-footer small {
+            font-size: 0.72rem;
+            color: var(--muted);
+        }
+
+        .hero-footer span {
+            color: var(--accent);
+        }
+
+        /* Seção: Como o mercado faz hoje */
+        .section {
+            padding: 18px 0 42px;
+        }
+
+        .section-header {
+            max-width: 640px;
+            margin-bottom: 24px;
+        }
+
+        .section-kicker {
+            font-size: 0.75rem;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 6px;
+        }
+
+        .section-title {
+            font-size: 1.35rem;
+            font-weight: 600;
+            letter-spacing: -0.03em;
+            margin: 0 0 8px;
+            color: var(--white);
+        }
+
+        .section-sub {
+            font-size: 0.9rem;
+            color: var(--muted);
+            margin: 0;
+        }
+
+        .split {
+            display: grid;
+            grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr);
+            gap: 28px;
+        }
+
+        .list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: grid;
+            gap: 6px;
+            font-size: 0.9rem;
+            color: var(--muted);
+        }
+
+        .list li::before {
+            content: "— ";
+            color: var(--accent);
+        }
+
+        .contrast-card {
+            border-radius: 20px;
+            padding: 18px 18px 16px;
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid var(--border);
+            font-size: 0.88rem;
+            color: var(--muted);
+        }
+
+        .contrast-card strong {
+            color: var(--text);
+        }
+
+        /* Método VGL */
+        .vgl-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+            margin-top: 10px;
+        }
+
+        .vgl-card {
+            border-radius: 20px;
+            padding: 18px 16px 18px;
+            background: var(--bg-soft);
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+        }
+
+        .vgl-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(53, 224, 255, 0.7);
+            box-shadow: 0 20px 45px rgba(15, 23, 42, 0.9);
+            background: linear-gradient(145deg, #050508, #050510);
+        }
+
+        .vgl-label {
+            font-size: 0.7rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 6px;
+        }
+
+        .vgl-letter {
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .vgl-letter span {
+            width: 18px;
+            height: 18px;
+            border-radius: 999px;
+            border: 1px solid rgba(53, 224, 255, 0.6);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+        }
+
+        .vgl-title {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--white);
+        }
+
+        .vgl-copy {
+            font-size: 0.86rem;
+            color: var(--muted);
+            margin-bottom: 10px;
+        }
+
+        .vgl-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: grid;
+            gap: 4px;
+            font-size: 0.82rem;
+            color: var(--muted);
+        }
+
+        .vgl-list li::before {
+            content: "• ";
+            color: var(--accent);
+        }
+
+        /* Fluxo */
+        .flow {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 16px;
+        }
+
+        .flow-step {
+            flex: 1 1 140px;
+            border-radius: 999px;
+            padding: 8px 14px;
+            border: 1px solid var(--border);
+            background: rgba(15, 23, 42, 0.8);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.78rem;
+            color: var(--muted);
+            transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+        }
+
+        .flow-step:hover {
+            transform: translateY(-3px);
+            border-color: rgba(53, 224, 255, 0.6);
+            background: rgba(15, 23, 42, 0.95);
+        }
+
+        .flow-step span {
+            width: 18px;
+            height: 18px;
+            border-radius: 999px;
+            border: 1px solid rgba(53, 224, 255, 0.6);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            color: var(--accent);
+        }
+
+        .flow-note {
+            font-size: 0.8rem;
+            color: var(--muted);
+            margin-top: 10px;
+        }
+
+        .flow-note strong {
+            color: var(--text);
+        }
+
+        /* Serviços dentro do sistema */
+        .services-shell {
+            border-radius: 26px;
+            padding: 22px 18px 18px;
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.9), #020617);
+            border: 1px solid var(--border);
+            margin-top: 10px;
+            animation: fadeUp 0.8s ease-out both;
+        }
+
+        .services-shell-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .services-shell-header h3 {
+            margin: 0;
+            font-size: 0.95rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        .services-shell-header span {
+            font-size: 0.75rem;
+            color: var(--muted);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .service-card {
+            border-radius: 20px;
+            padding: 14px 12px 14px;
+            border: 1px solid var(--border);
+            background: rgba(15, 23, 42, 0.9);
+            font-size: 0.82rem;
+            color: var(--muted);
+            transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease, background 0.28s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(53, 224, 255, 0.7);
+            box-shadow: 0 20px 40px rgba(15, 23, 42, 0.9);
+            background: linear-gradient(145deg, #050508, #020617);
+        }
+
+        .service-icon {
+            width: 26px;
+            height: 26px;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(15, 23, 42, 0.8);
+            color: var(--accent);
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+
+        .service-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--white);
+        }
+
+        /* CTA final + Portfólio */
+        .cta-section {
+            padding: 40px 0 10px;
+        }
+
+        .cta-shell {
+            border-radius: 26px;
+            padding: 22px 20px 20px;
+            border: 1px solid var(--border);
+            background: radial-gradient(circle at top right, rgba(53, 224, 255, 0.2), transparent 55%);
+            display: grid;
+            grid-template-columns: minmax(0, 1.6fr) minmax(0, 1.1fr);
+            gap: 28px;
+            align-items: center;
+            animation: fadeUp 0.85s ease-out both;
+        }
+
+        .cta-copy-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            margin-bottom: 4px;
+            color: var(--white);
+        }
+
+        .cta-copy-sub {
+            font-size: 0.9rem;
+            color: var(--muted);
+            margin-bottom: 14px;
+        }
+
+        .cta-bullets {
+            display: grid;
+            gap: 4px;
+            font-size: 0.8rem;
+            color: var(--muted);
+        }
+
+        .cta-bullets span::before {
+            content: "• ";
+            color: var(--accent);
+        }
+
+        .portfolio-links {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            align-items: flex-start;
+        }
+
+        .portfolio-links .btn {
+            width: 100%;
+            justify-content: space-between;
+            font-size: 0.86rem;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border-color: var(--border);
+            color: var(--muted);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent);
+            color: var(--white);
+            background: rgba(15, 23, 42, 0.9);
+        }
+
+        footer {
+            border-top: 1px solid #0b0c12;
+            margin-top: auto;
+            padding: 18px 20px 26px;
+            font-size: 0.75rem;
+            color: #4b5563;
+            text-align: center;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 900px) {
+            .hero {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .hero-right {
+                order: -1;
+            }
+
+            .cta-shell {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .services-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 720px) {
+            .topbar {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .nav {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .hero {
+                padding-top: 4px;
+            }
+
+            .hero-title {
+                font-size: 2.2rem;
+            }
+
+            .split {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .vgl-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .services-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .portfolio-links .btn {
+                width: 100%;
+            }
+
+            .nav-cta {
+                padding-inline: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+    <div class="container">
+        <header class="topbar">
+            <div class="brand">
+                <div class="brand-mark"></div>
+                <div class="brand-text">Ascenza • Método VGL</div>
+            </div>
+            <nav class="nav">
+                <a href="#metodo">Método</a>
+                <a href="#fluxo">Fluxo</a>
+                <a href="#servicos">Serviços</a>
+                <a href="#portfolio">Portfólio</a>
+                <a href="#contato" class="nav-cta">
+                    <span>Aplicar VGL</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+            </nav>
+        </header>
+
+        <main>
+            <!-- HERO -->
+            <section class="hero" id="contato">
+                <div>
+                    <div class="hero-tag">
+                        <div class="hero-tag-dot"></div>
+                        MÉTODO VGL • CRESCIMENTO PREVISÍVEL
+                    </div>
+                    <h1 class="hero-title">
+                        O processo que transforma <span>visualizações</span> em vendas.
+                    </h1>
+                    <p class="hero-sub">
+                        Não é sobre postar mais. É sobre estruturar um sistema que conecta
+                        <strong>tráfego, vídeos e páginas</strong>
+                        para gerar lucro de forma repetível.
+                    </p>
+                    <div class="hero-cta">
+                        <a href="#metodo" class="btn btn-primary">
+                            <span>Ver o Método VGL</span>
+                            <i class="fa-solid fa-arrow-down"></i>
+                        </a>
+                        <a href="#portfolio" class="btn btn-ghost">
+                            <i class="fa-solid fa-folder-open"></i>
+                            <span>Ver projetos em produção</span>
+                        </a>
+                        <div class="hero-note">
+                            <span>ASCENZA</span> • Tráfego, Audiovisual & Software
+                        </div>
+                    </div>
+                </div>
+
+                <aside class="hero-right">
+                    <div class="hero-panel">
+                        <div class="hero-panel-header">
+                            <div class="hero-panel-title">Sistema Ascenza</div>
+                            <div class="hero-panel-badge">Sem tentativas soltas</div>
+                        </div>
+                        <div class="hero-metric">
+                            <div class="hero-metric-main">
+                                V • G • <span>L</span>
+                            </div>
+                            <div class="hero-metric-label">
+                                Visibilidade qualificada.<br>
+                                Geração de desejo.<br>
+                                Lucro.
+                            </div>
+                        </div>
+                        <div class="hero-pills">
+                            <div class="hero-pill">Segmentação precisa de públicos</div>
+                            <div class="hero-pill">Vídeos com posicionamento e autoridade</div>
+                            <div class="hero-pill">Landing pages que convertem</div>
+                        </div>
+                        <div class="hero-footer">
+                            <small>
+                                “Sem tráfego não há alcance. Sem posicionamento não há confiança.
+                                Sem estrutura não há venda.”
+                            </small>
+                            <small><span>VGL</span> une os três.</small>
+                        </div>
+                    </div>
+                </aside>
+            </section>
+
+            <!-- COMO O MERCADO FAZ HOJE -->
+            <section class="section" aria-labelledby="sec-diagnostico">
+                <div class="section-header">
+                    <div class="section-kicker">Diagnóstico</div>
+                    <h2 class="section-title" id="sec-diagnostico">
+                        A maioria das empresas faz marketing assim:
+                    </h2>
+                    <p class="section-sub">
+                        Muito movimento, pouca consistência de crescimento.
+                    </p>
+                </div>
+                <div class="split">
+                    <ul class="list">
+                        <li>Posta sem estratégia.</li>
+                        <li>Impulsiona sem direção.</li>
+                        <li>Faz vídeos sem posicionamento.</li>
+                        <li>Tem site que não converte.</li>
+                    </ul>
+                    <div class="contrast-card">
+                        Resultado: <strong>movimento sem crescimento</strong>.
+                        Em vez de peças isoladas, a Ascenza implementa um
+                        <strong>sistema completo</strong> de crescimento que conecta tráfego,
+                        audiovisual e engenharia de software.
+                    </div>
+                </div>
+            </section>
+
+            <!-- MÉTODO VGL -->
+            <section class="section" id="metodo" aria-labelledby="sec-metodo">
+                <div class="section-header">
+                    <div class="section-kicker">Método VGL</div>
+                    <h2 class="section-title" id="sec-metodo">
+                        O sistema que transforma visualizações em vendas.
+                    </h2>
+                    <p class="section-sub">
+                        O VGL une Visibilidade qualificada, Geração de desejo e Lucro.
+                        Não vendemos serviços soltos — implementamos um sistema.
+                    </p>
+                </div>
+
+                <div class="vgl-grid">
+                    <!-- V -->
+                    <article class="vgl-card">
+                        <div class="vgl-label">Parte I</div>
+                        <div class="vgl-letter">
+                            <span>V</span>
+                            Visibilidade Qualificada
+                        </div>
+                        <div class="vgl-title">Ser visto pelas pessoas certas.</div>
+                        <p class="vgl-copy">
+                            Em vez de “aparecer para todo mundo”, o foco é garantir
+                            que a marca seja vista por quem realmente tem intenção de compra.
+                        </p>
+                        <ul class="vgl-list">
+                            <li>Segmentação de públicos interessados.</li>
+                            <li>Anúncios direcionados.</li>
+                            <li>Controle de dados.</li>
+                            <li>Tráfego que gera oportunidade real.</li>
+                        </ul>
+                    </article>
+
+                    <!-- G -->
+                    <article class="vgl-card">
+                        <div class="vgl-label">Parte II</div>
+                        <div class="vgl-letter">
+                            <span>G</span>
+                            Geração de Desejo
+                        </div>
+                        <div class="vgl-title">Não basta aparecer. É preciso ser desejo.</div>
+                        <p class="vgl-copy">
+                            A presença certa com a mensagem certa, posicionando a marca
+                            como solução óbvia para o cliente.
+                        </p>
+                        <ul class="vgl-list">
+                            <li>Vídeos estratégicos.</li>
+                            <li>Posicionamento de marca.</li>
+                            <li>Autoridade visual.</li>
+                            <li>Conteúdo que gera confiança.</li>
+                        </ul>
+                    </article>
+
+                    <!-- L -->
+                    <article class="vgl-card">
+                        <div class="vgl-label">Parte III</div>
+                        <div class="vgl-letter">
+                            <span>L</span>
+                            Lucro
+                        </div>
+                        <div class="vgl-title">Onde a venda realmente acontece.</div>
+                        <p class="vgl-copy">
+                            Estrutura clara de conversão para transformar atenção em vendas
+                            e faturamento previsível.
+                        </p>
+                        <ul class="vgl-list">
+                            <li>Landing page estratégica.</li>
+                            <li>Estrutura de oferta.</li>
+                            <li>Gatilhos de conversão.</li>
+                            <li>Caminho claro para o cliente agir.</li>
+                        </ul>
+                    </article>
+                </div>
+            </section>
+
+            <!-- FLUXO DO SISTEMA -->
+            <section class="section" id="fluxo" aria-labelledby="sec-fluxo">
+                <div class="section-header">
+                    <div class="section-kicker">Fluxo do Sistema</div>
+                    <h2 class="section-title" id="sec-fluxo">
+                        Tráfego → Vídeo → Página → Venda.
+                    </h2>
+                    <p class="section-sub">
+                        Cada etapa é pensada como parte de um único fluxo, não como ações isoladas.
+                    </p>
+                </div>
+
+                <div class="flow">
+                    <div class="flow-step">
+                        <span>01</span>
+                        Sem tráfego, não há alcance.
+                    </div>
+                    <div class="flow-step">
+                        <span>02</span>
+                        Sem posicionamento, não há confiança.
+                    </div>
+                    <div class="flow-step">
+                        <span>03</span>
+                        Sem estrutura, não há venda.
+                    </div>
+                    <div class="flow-step">
+                        <span>04</span>
+                        O VGL conecta as três etapas em um sistema.
+                    </div>
+                </div>
+                <p class="flow-note">
+                    <strong>A Ascenza não vende serviços soltos.</strong>
+                    Implementamos um sistema completo de crescimento que reduz desperdício,
+                    aumenta conversão e gera crescimento previsível.
+                </p>
+            </section>
+
+            <!-- SERVIÇOS DENTRO DO SISTEMA -->
+            <section class="section" id="servicos" aria-labelledby="sec-servicos">
+                <div class="section-header">
+                    <div class="section-kicker">Serviços Ascenza</div>
+                    <h2 class="section-title" id="sec-servicos">
+                        O que entra dentro do sistema.
+                    </h2>
+                    <p class="section-sub">
+                        Tráfego pago, criativos em vídeo e landing pages são orquestrados
+                        para sustentar o Método VGL na prática.
+                    </p>
+                </div>
+
+                <div class="services-shell">
+                    <div class="services-shell-header">
+                        <h3>Soluções integradas</h3>
+                        <span>Do anúncio ao clique na página de venda.</span>
+                    </div>
+                    <div class="services-grid">
+                        <article class="service-card">
+                            <div class="service-icon">
+                                <i class="fa-solid fa-chart-line"></i>
+                            </div>
+                            <div class="service-title">Tráfego Pago</div>
+                            <p>
+                                Gestão focada em Meta Ads e Google Ads, com campanhas
+                                desenhadas para colocar o produto certo na frente de quem está pronto
+                                para comprar.
+                            </p>
+                        </article>
+
+                        <article class="service-card">
+                            <div class="service-icon">
+                                <i class="fa-solid fa-play"></i>
+                            </div>
+                            <div class="service-title">Vídeo Ads Estratégicos</div>
+                            <p>
+                                Criação e edição de criativos de alta retenção, pensados para
+                                prender a atenção no feed e converter no clique com posicionamento claro.
+                            </p>
+                        </article>
+
+                        <article class="service-card">
+                            <div class="service-icon">
+                                <i class="fa-solid fa-code"></i>
+                            </div>
+                            <div class="service-title">Landing Pages</div>
+                            <p>
+                                Desenvolvimento de páginas de vendas ultra-rápidas, com foco em
+                                performance técnica e estrutura de conversão para extrair o máximo
+                                de cada lead.
+                            </p>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CTA FINAL + PORTFÓLIO -->
+            <section class="cta-section" id="portfolio" aria-labelledby="sec-cta">
+                <div class="cta-shell">
+                    <div>
+                        <div class="section-kicker">Próximo passo</div>
+                        <h2 class="cta-copy-title" id="sec-cta">
+                            Sua empresa está apenas aparecendo… ou crescendo com método?
+                        </h2>
+                        <p class="cta-copy-sub">
+                            Se você quer sair do “tentar de tudo” e implementar um sistema,
+                            o VGL foi desenhado para isso.
+                        </p>
+                        <div class="cta-bullets">
+                            <span>Redução de desperdício de mídia e produção.</span>
+                            <span>Aumento da taxa de conversão ao longo do funil.</span>
+                            <span>Crescimento previsível com dados na tomada de decisão.</span>
+                        </div>
+                    </div>
+
+                    <div class="portfolio-links">
+                        <a href="#contato" class="btn btn-primary">
+                            <span>Quero aplicar o Método VGL no meu negócio</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                        <a href="https://portfolio-git-vert.vercel.app" target="_blank" class="btn btn-secondary">
+                            <span>Ver portfólio geral</span>
+                            <i class="fa-solid fa-folder-open"></i>
+                        </a>
+                        <a href="https://solidchoice.com.br" target="_blank" class="btn btn-secondary">
+                            <span>Ver projeto Solid Choice</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <footer>
+        ASCENZA • MÉTODO VGL • 2026
+    </footer>
+</div>
+</body>
+</html>
