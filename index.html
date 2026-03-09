@@ -26,7 +26,7 @@
         body {
             margin: 0;
             font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
-            background: radial-gradient(circle at top, #181827 0, #050507 45%);
+            background: #050507;
             color: var(--text);
             line-height: 1.6;
             -webkit-font-smoothing: antialiased;
@@ -36,22 +36,7 @@
             scroll-behavior: smooth;
         }
 
-        /* Animações base */
-        @keyframes brandPulse {
-            0% {
-                transform: scale(1);
-                box-shadow: 0 0 12px rgba(53, 224, 255, 0.4);
-            }
-            50% {
-                transform: scale(1.05);
-                box-shadow: 0 0 26px rgba(53, 224, 255, 0.9);
-            }
-            100% {
-                transform: scale(1);
-                box-shadow: 0 0 12px rgba(53, 224, 255, 0.4);
-            }
-        }
-
+        /* Animações base (sutis) */
         @keyframes pulseDot {
             0% {
                 transform: scale(1);
@@ -64,29 +49,6 @@
             100% {
                 transform: scale(1);
                 opacity: 0.9;
-            }
-        }
-
-        @keyframes fadeUp {
-            0% {
-                opacity: 0;
-                transform: translateY(18px);
-            }
-            100% {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes floatPanel {
-            0% {
-                transform: translateY(0);
-            }
-            50% {
-                transform: translateY(-4px);
-            }
-            100% {
-                transform: translateY(0);
             }
         }
 
@@ -123,8 +85,6 @@
             border-radius: 999px;
             border: 1px solid var(--accent);
             background: radial-gradient(circle at 30% 0, #ffffff 0, #35e0ff 15%, #050507 65%);
-            box-shadow: 0 0 20px rgba(53, 224, 255, 0.65);
-            animation: brandPulse 3.2s ease-in-out infinite;
         }
 
         .brand-text {
@@ -249,25 +209,21 @@
         }
 
         .btn-primary {
-            background: linear-gradient(130deg, #35e0ff, #a5f3fc);
+            background: #35e0ff;
             color: #020617;
-            box-shadow: 0 0 24px rgba(53, 224, 255, 0.5);
         }
 
         .btn-primary:hover {
             transform: translateY(-1px);
-            box-shadow: 0 0 30px rgba(53, 224, 255, 0.7);
         }
 
         .btn-whatsapp {
-            background: linear-gradient(130deg, #22c55e, #4ade80);
+            background: #22c55e;
             color: #022c22;
-            box-shadow: 0 0 22px rgba(34, 197, 94, 0.6);
         }
 
         .btn-whatsapp:hover {
             transform: translateY(-1px);
-            box-shadow: 0 0 30px rgba(34, 197, 94, 0.8);
         }
 
         .btn-ghost {
@@ -296,16 +252,10 @@
         }
 
         .hero-panel {
-            border-radius: 28px;
+            border-radius: 24px;
             padding: 22px 22px 20px;
             border: 1px solid var(--border);
-            background:
-                radial-gradient(circle at top left, rgba(53, 224, 255, 0.18), transparent 55%),
-                linear-gradient(to bottom right, #050507, #050509, #020203);
-            box-shadow:
-                0 0 60px rgba(15, 23, 42, 0.8),
-                inset 0 0 0 1px rgba(15, 23, 42, 0.8);
-            animation: floatPanel 6s ease-in-out infinite;
+            background: #050507;
         }
 
         .hero-panel-header {
@@ -464,20 +414,18 @@
         }
 
         .vgl-card {
-            border-radius: 20px;
+            border-radius: 18px;
             padding: 18px 16px 18px;
             background: var(--bg-soft);
             border: 1px solid var(--border);
             position: relative;
             overflow: hidden;
-            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+            transition: border-color 0.2s ease, background 0.2s ease;
         }
 
         .vgl-card:hover {
-            transform: translateY(-6px);
-            border-color: rgba(53, 224, 255, 0.7);
-            box-shadow: 0 20px 45px rgba(15, 23, 42, 0.9);
-            background: linear-gradient(145deg, #050508, #050510);
+            border-color: rgba(53, 224, 255, 0.6);
+            background: #070711;
         }
 
         .vgl-label {
@@ -559,13 +507,6 @@
             gap: 10px;
             font-size: 0.78rem;
             color: var(--muted);
-            transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
-        }
-
-        .flow-step:hover {
-            transform: translateY(-3px);
-            border-color: rgba(53, 224, 255, 0.6);
-            background: rgba(15, 23, 42, 0.95);
         }
 
         .flow-step span {
@@ -592,12 +533,11 @@
 
         /* Serviços dentro do sistema */
         .services-shell {
-            border-radius: 26px;
+            border-radius: 24px;
             padding: 22px 18px 18px;
-            background: linear-gradient(135deg, rgba(15, 23, 42, 0.9), #020617);
+            background: #050507;
             border: 1px solid var(--border);
             margin-top: 10px;
-            animation: fadeUp 0.8s ease-out both;
         }
 
         .services-shell-header {
@@ -627,20 +567,12 @@
         }
 
         .service-card {
-            border-radius: 20px;
+            border-radius: 18px;
             padding: 14px 12px 14px;
             border: 1px solid var(--border);
             background: rgba(15, 23, 42, 0.9);
             font-size: 0.82rem;
             color: var(--muted);
-            transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease, background 0.28s ease;
-        }
-
-        .service-card:hover {
-            transform: translateY(-5px);
-            border-color: rgba(53, 224, 255, 0.7);
-            box-shadow: 0 20px 40px rgba(15, 23, 42, 0.9);
-            background: linear-gradient(145deg, #050508, #020617);
         }
 
         .service-icon {
@@ -669,15 +601,14 @@
         }
 
         .cta-shell {
-            border-radius: 26px;
+            border-radius: 24px;
             padding: 22px 20px 20px;
             border: 1px solid var(--border);
-            background: radial-gradient(circle at top right, rgba(53, 224, 255, 0.2), transparent 55%);
+            background: #050507;
             display: grid;
             grid-template-columns: minmax(0, 1.6fr) minmax(0, 1.1fr);
             gap: 28px;
             align-items: center;
-            animation: fadeUp 0.85s ease-out both;
         }
 
         .cta-copy-title {
